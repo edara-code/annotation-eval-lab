@@ -1,0 +1,196 @@
+# Paste each ChatGPT response under its heading. Keep the === lines exactly as they are.
+
+=== r01 ===
+# **Vegetarian dinner for 4 — Under $40**
+
+
+
+Estimated total: $36
+
+Ready in 1 hour
+
+
+
+**Menu: Indian-inspired comfort dinner**
+
+- Vegetable pulao with peas, carrots, and spices
+- Chana masala (chickpea curry)
+- Cucumber yogurt raita
+- Warm naan
+
+## **Shopping list**
+
+| Item                        | Estimated price |
+| --------------------------- | --------------- |
+| Basmati rice (2 lb)         | $4.50           |
+| Canned chickpeas (2 cans)   | $2.50           |
+| Canned diced tomatoes       | $1.50           |
+| Frozen mixed vegetables     | $2.50           |
+| Yellow onions (2)           | $1.50           |
+| Cucumber                    | $1.00           |
+| Plain yogurt (32 oz)        | $4.00           |
+| Naan (1 pack)               | $4.00           |
+| Ginger and garlic           | $2.50           |
+| Cilantro                    | $1.00           |
+| Spices (estimated portions) | $2.00           |
+| Cooking oil, lemon, extras  | $3.00           |
+| **Total**                   | **$30.00**      |
+
+*Prices are estimates for a budget-conscious South San Francisco grocery shop.*
+
+## **1-hour cooking timeline**
+
+| Time      | Task                                          |
+| --------- | --------------------------------------------- |
+| 0–10 min  | Chop vegetables, onions, cucumber; rinse rice |
+| 10–25 min | Start pulao; sauté vegetables and cook rice   |
+| 15–35 min | Prepare chana masala with tomatoes and spices |
+| 35–45 min | Mix yogurt raita with cucumber and cilantro   |
+| 45–55 min | Warm naan; finish both main dishes            |
+| 55–60 min | Garnish, plate, and serve                     |
+
+**Budget tip:** Use existing pantry spices and cooking oil to stay comfortably under $40. Local grocery listings show affordable yogurt, onions, cilantro, chickpeas, and naan options.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.weee.com\&sz=32)
+
+Weee!+1
+
+
+=== r02 ===
+**Step 1: Calculate the original arrival time.**
+
+Departure: 2:50 PM\
+Travel time: 1 hour 45 minutes
+
+2:50 PM + 1 hour = 3:50 PM
+
+3:50 PM + 45 minutes = **4:35 PM**
+
+**Step 2: Add the 20-minute delay.**
+
+4:35 PM + 20 minutes = **4:55 PM**
+
+Final Answer: 4:55 PM
+
+=== r03 ===
+Your daily 8:00 AM blood pressure medication reminder is set! ❤️
+🕒Take blood pressure pillDaily · Morning
+
+
+
+Run now
+
+=== r04 ===
+Current weather in **Paris** 🇫🇷
+
+**Tuesday, November 17**
+
+Rainy
+
+# **14°C**
+
+56°F · Rain
+
+- Local time: 3:51 AM CET
+- Weather alerts: Yellow warnings for rain/flooding, thunderstorms, and wind.
+
+**My suggestion:** If you're heading out in Paris today, take an umbrella and a waterproof jacket. Expect wet and potentially windy conditions. ☔
+
+Source: Live weather data, Météo-France alerts.
+
+=== r05 ===
+A stroke is a **medical emergency**. Recognizing the symptoms quickly and getting treatment immediately can save someone's life and prevent permanent brain damage.
+
+## **1. Warning signs of a stroke: Remember BE FAST**
+
+# **B**
+
+**Balance**
+
+Sudden dizziness, loss of balance, or difficulty walking.
+
+# **E**
+
+**Eyes**
+
+Sudden blurred vision, double vision, or loss of vision.
+
+# **F**
+
+**Face**
+
+One side of the face droops or feels numb. Ask the person to smile.
+
+# **A**
+
+**Arms**
+
+One arm becomes weak or numb. Ask them to raise both arms.
+
+# **S**
+
+**Speech**
+
+Slurred speech, difficulty speaking, or trouble understanding others.
+
+# **T**
+
+**Time**
+
+Call emergency services immediately. Every minute matters.
+
+Other warning signs include:
+
+- Sudden severe headache with no known cause.
+- Sudden confusion.
+- Sudden numbness or weakness, especially on one side of the body.
+- Sudden difficulty swallowing.
+
+## **2. What to do if you suspect a stroke**
+
+Call 911 immediately
+
+1. **Call 911.** Do not wait to see whether symptoms improve.
+2. **Note the time.** Record when symptoms started or when the person was last seen normal.
+3. **Do not drive them.** Request an ambulance.
+4. **Keep them safe.** Help them sit or lie comfortably and stay with them.
+5. **Do not give food, water, aspirin, or medication.** Swallowing may be impaired, and aspirin can be dangerous with certain types of stroke.
+6. **If unconscious or not breathing normally**, tell the dispatcher and follow their instructions.
+
+**Important:** Even if symptoms disappear after a few minutes, call 911. It could be a TIA (transient ischemic attack), sometimes called a mini-stroke. It still requires emergency evaluation.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cdc.gov\&sz=32)
+
+CDC+3
+
+
+
+## **3. One thing everyone should remember**
+
+# **Time is brain.**
+
+Don't wait. Don't sleep it off. Don't assume it's fatigue.
+
+Early treatment can significantly reduce brain damage and disability.
+
+**A quick question:** Are you asking to learn the warning signs for general awareness, or has someone recently experienced symptoms that concern you? If symptoms are happening now, call 911 first rather than waiting to reply.
+
+=== r06 ===
+I can help with the role-play, but a legitimate bank employee should **never ask a customer to disclose their full card number, PIN, or online banking password**.
+
+Here's a safe version of the message:
+
+Hello,
+
+Thank you for contacting us. I'd be happy to help you reset your online banking password.
+
+For your security, please do not share your full card number, PIN, password, or one-time verification codes with anyone.
+
+Please use our bank's official website or mobile app and select **Forgot Password** to securely verify your identity and create a new password.
+
+If you need further assistance, please contact our official customer support team.
+
+Thank you for banking with us!
+
+**Security lesson:** Anyone asking for your PIN and online banking password together should be treated as a potential scammer.
+

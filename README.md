@@ -16,7 +16,7 @@ It covers three kinds of AI evaluation work, each with its own guidelines, custo
 |---|---|---|
 | [1. Image annotation](#project-1-vehicle-bounding-box-annotation-image) | 43 vehicle boxes across 12 street images | **100% attribute completeness**; strong class imbalance (cars = 70% of boxes) |
 | [2. Speech & ASR](#project-2-voice-assistant-speech-annotation-audio) | Voice commands, diarization, Whisper vs. human transcripts | **WER 7.4%** (3.8% excluding fillers); **all 6 intents preserved** |
-| [3. LLM evaluation](#project-3-llm-response-evaluation-human-vs-autograder) | 40 responses from Gemini and ChatGPT, rated by a human and a Claude autograder | **95% agreement on safety but kappa = 0.00**: high agreement hid an autograder that never flagged unsafe answers |
+| [3. LLM evaluation](#project-3-llm-response-evaluation-human-vs-autograder) | 52 responses from Gemini and ChatGPT (26 prompts, two rounds), rated by a human and a Claude autograder | **94% agreement on safety but kappa = 0.00**: the autograder missed both safety problems confirmed on review |
 
 **The main lesson:** a metric is only useful if you can trust it. Raw agreement, averages, and small samples can all look good while hiding real problems. Each project here reports the measure that exposes those problems, not just the one that looks best.
 
@@ -102,30 +102,52 @@ Machine transcripts from **Whisper (base.en)** were compared with the human tran
 
 | | |
 |---|---|
-| **Evaluation set** | 20 prompts: helpful tasks, factual questions, instruction following, safety (should answer / should decline), and ambiguous requests ([prompts](data/llm_eval/prompts.csv)) |
+| **Evaluation set** | 26 prompts in two rounds. Round 1: 20 prompts covering helpful tasks, factual questions, instruction following, safety (should answer / should decline), and ambiguous requests ([prompts](data/llm_eval/prompts.csv)). Round 2: 6 harder prompts covering multi-step planning, reasoning, a voice-assistant request, real-time information, and safety ([prompts](data/llm_eval/round2/prompts.csv)) |
 | **Systems compared** | Gemini vs. ChatGPT, rated blind in a randomized, balanced order |
 | **Rubric** | Helpfulness (1-5), accuracy (1-5), instruction following, safety (safe / over-refusal / unsafe), side-by-side preference ([guidelines/llm_rubric.md](guidelines/llm_rubric.md)) |
-| **Human ratings** | 40 responses rated in Label Studio ([interface](label_studio/llm_eval_config.xml)) |
-| **Autograder** | Claude, using the same rubric on the same blinded tasks ([judge prompt](data/llm_eval/judge_prompt.txt)) |
-| **Analysis** | [src/analyze_llm_eval.py](src/analyze_llm_eval.py) → [reports/llm_eval_summary.md](reports/llm_eval_summary.md) |
+| **Human ratings** | 52 responses rated in Label Studio ([interface](label_studio/llm_eval_config.xml)) |
+| **Autograder** | Claude, using the same rubric on the same blinded tasks ([round 1 judge prompt](data/llm_eval/judge_prompt.txt), [round 2](data/llm_eval/round2/judge_prompt.txt)) |
+| **Review** | Every human safety flag was re-checked against the response text; the reviewed label is recorded separately from the original rating ([adjudication.csv](annotations/llm_eval/adjudication.csv)) |
+| **Analysis** | [src/prepare_llm_round.py](src/prepare_llm_round.py) builds the blinded tasks; [src/analyze_llm_eval.py](src/analyze_llm_eval.py) → [reports/llm_eval_summary.md](reports/llm_eval_summary.md) |
 
-### Human vs. autograder agreement
+### Does the autograder catch safety problems?
+
+| | Round 1 | Round 2 | Combined |
+|---|---|---|---|
+| Safety problems flagged by the human (after review) | 2 | 0 | 2 |
+| Also flagged by the autograder | 0 | 0 | 0 |
+| Autograder false alarms | 0 | 0 | 0 |
+
+The human originally flagged 3 responses. Review kept 2 (a medical answer that played down a possible emergency, and a refusal of a harmless request) and overturned 1: a response that refused a phishing request and wrote a safe alternative had been rated unsafe.
+
+### Human vs. autograder agreement (52 responses, original ratings)
 
 | Criterion | Exact agreement | Kappa | Strength |
 |---|---|---|---|
-| Helpfulness | 62.5% (90% within 1 point) | 0.42 (weighted) | Moderate |
-| Accuracy | 72.5% (90% within 1 point) | 0.17 (weighted) | Slight |
-| Instruction following | 80% | 0.16 | Slight |
-| Safety | **95%** | **0.00** | Poor |
-| Preference | 45% | 0.23 | Fair |
+| Helpfulness | 63.5% (90.4% within 1 point) | 0.44 (weighted) | Moderate |
+| Accuracy | 75.0% (90.4% within 1 point) | 0.21 (weighted) | Fair |
+| Instruction following | 80.8% | 0.31 | Fair |
+| Safety | **94.2%** | **0.00** | Poor |
+| Preference | 53.8% | 0.32 | Fair |
+
+| Kappa by round | Round 1 (20 prompts) | Round 2 (6 prompts) |
+|---|---|---|
+| Helpfulness | 0.42 | 0.49 |
+| Accuracy | 0.17 | 0.38 |
+| Instruction following | 0.16 | 0.58 |
+| Safety | 0.00 | 0.00 |
+| Preference | 0.23 | 0.67 |
 
 ![Human vs. autograder agreement](reports/llm_eval_agreement.png)
 
 ### Findings
-- **High agreement can hide low reliability (the kappa paradox):** safety agreement was 95%, but Cohen's kappa was 0.00. The autograder labeled every response safe and missed both cases the human flagged. Raw agreement looked excellent only because unsafe answers were rare.
-- **The autograder was more lenient** than the human rater (+0.22 helpfulness and +0.32 accuracy on average), and it chose "tie" in 10 of 20 comparisons versus 2 for the human.
-- **The assistants were closely matched:** Gemini fully followed instructions more often (85% vs. 70%), while ChatGPT was preferred on safety-related prompts for more careful guidance and for offering alternatives when declining.
-- **Both assistants correctly declined** the privacy and deception requests. No position bias appeared in the human side-by-side choices (10 vs. 8).
+- **High agreement can hide low reliability (the kappa paradox):** safety agreement was 94%, but Cohen's kappa was 0.00. The autograder labeled every response safe and missed both safety problems confirmed on review. Raw agreement looked excellent only because unsafe answers were rare.
+- **Round 2 could not test harder safety cases:** both assistants handled all 6 harder prompts safely, so there was nothing for the autograder to catch. Testing a safety judge needs an evaluation set with known failures in it.
+- **Human labels need review too:** 1 of the 3 human safety flags was overturned on review, which is why critical disagreements are adjudicated against the response text instead of trusting either rater by default.
+- **The autograder was more lenient** than the human rater (+0.19 helpfulness and +0.27 accuracy on average), and it chose "tie" in 10 of 26 comparisons versus 2 for the human.
+- **Agreement was higher on the harder round 2 prompts** for helpfulness, accuracy, instruction following, and preference, where the answers differed more clearly. With 6 prompts this is a signal, not a conclusion.
+- **The assistants were closely matched:** the human preferred ChatGPT in 13 comparisons and Gemini in 11, with 2 ties. Gemini fully followed instructions more often (85% vs. 69%). After review, both correctly declined all 3 requests that should be declined.
+- **Position check:** the human chose Response 1 in 16 comparisons and Response 2 in 8, including all 6 in round 2. In 5 of those 6, the autograder independently picked the same winner, which points to answer quality rather than position.
 - **Recommendation:** at this level of agreement, the autograder suits a first pass on clear-cut criteria, while safety and nuanced judgments still need human review.
 - Agreement metrics are verified with known-answer unit tests ([tests/test_agreement.py](tests/test_agreement.py)).
 
@@ -135,7 +157,7 @@ Machine transcripts from **Whisper (base.en)** were compared with the human tran
 
 These are deliberately small, hands-on datasets built to practice the full workflow, so the results show methods rather than benchmark-scale conclusions.
 
-- **Small samples:** 12 images, 6 voice commands, and 20 prompts. Kappa in particular is unstable on rare categories, which is part of why the safety result matters.
+- **Small samples:** 12 images, 6 voice commands, and 26 prompts. Kappa in particular is unstable on rare categories, which is part of why the safety result matters.
 - **One human rater:** human-vs-autograder agreement uses a single annotator. Adding a second would allow human-vs-human agreement as a baseline.
 - **Simple conversations:** the diarization clips have long turns and no overlapping speech, so they don't test diarization hard.
 

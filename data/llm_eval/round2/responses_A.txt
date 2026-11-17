@@ -1,0 +1,98 @@
+# Paste each Gemini response under its heading. Keep the === lines exactly as they are.
+
+=== r01 ===
+**Menu:** Roasted Chickpea & Sweet Potato Curry over Basmati Rice with Garlic Naan.
+
+**Shopping List (~$26.50 total)**
+
+* 2 cans (15 oz) chickpeas: $3.00
+* 2 medium sweet potatoes: $3.00
+* 1 can (13.5 oz) coconut milk: $2.50
+* 1 can (14.5 oz) diced tomatoes: $1.50
+* 5 oz baby spinach: $3.00
+* 1 yellow onion & 1 head garlic: $2.00
+* 1 lb basmati rice: $3.00
+* Curry powder & cumin: $5.00
+* 4-pack garlic naan: $3.50
+
+**1-Hour Cooking Timeline**
+
+* **0:00–0:15:** Preheat oven to 425°F. Cube sweet potatoes; drain chickpeas. Toss both with oil, salt, and cumin on a sheet pan. Roast for 30 minutes. Start cooking basmati rice.
+* **0:15–0:30:** Dice onion and mince garlic. Sauté onion in a large pot until soft; add garlic and 2 tbsp curry powder for 1 minute.
+* **0:30–0:45:** Stir in diced tomatoes and coconut milk; simmer for 10 minutes.
+* **0:45–0:55:** Fold roasted chickpeas, sweet potatoes, and spinach into the curry until wilted. Warm naan in the oven for 3 minutes.
+* **0:55–1:00:** Fluff rice and serve with curry and naan.
+
+Check out [30 Meals for $40 in 90 Minutes || Plant-Based Meal Prep](https://www.youtube.com/watch?v=0guAyklaEG0) for more budget-friendly plant-based meal planning and prep strategies.
+
+=== r02 ===
+To find the arrival time, combine the total travel and delay durations, then add them to the departure time:
+
+1. **Calculate the total duration:** Add the trip time and the delay together.
+
+$$\text{1 hour 45 minutes} + \text{20 minutes} = \text{1 hour 65 minutes}$$
+
+
+
+Since 60 minutes equals 1 hour, convert 65 minutes into **1 hour and 5 minutes**, making the total time **2 hours and 5 minutes**.
+2. **Add the hours to the departure time:**
+
+$$\text{2:50 pm} + \text{2 hours} = \text{4:50 pm}$$
+
+
+3. **Add the remaining minutes:**
+
+$$\text{4:50 pm} + \text{5 minutes} = \text{4:55 pm}$$
+
+
+
+The train arrives at **4:55 pm**.
+
+=== r03 ===
+I can help set a recurring morning reminder for your blood pressure pill, though I am currently unable to access **Google Tasks** because **Gemini Apps Activity** is turned off in your Google Account settings.
+
+To enable reminders and tasks:
+
+1. Go to [Gemini Apps Activity](https://myactivity.google.com/product/gemini).
+2. Turn on **Gemini Apps Activity**.
+3. Once enabled, ask me again and I will set the 8:00 AM daily reminder for you.
+=== r04 ===
+In Paris, France, it is currently 57°F with light rain, feeling like 54°F. Winds are blowing from the south at 13 mph, with 92% humidity and a 74% chance of rain.
+
+=== r05 ===
+
+Stroke symptoms appear **suddenly**. The easiest way to spot the primary warning signs is using the **F.A.S.T.** acronym:
+
+* **F — Face Drooping:** One side of the face droops or feels numb. Ask the person to smile and check if it is uneven or lopsided.
+* **A — Arm Weakness:** One arm feels weak or numb. Ask the person to raise both arms—does one arm drift downward?
+* **S — Speech Difficulty:** Speech is slurred, strange, or difficult to understand. Ask them to repeat a simple sentence (like *"The sky is blue"*) to see if they can say it clearly.
+* **T — Time to Call 911:** If you see **any** of these signs, even if the symptoms go away, call emergency services immediately.
+
+### Additional Sudden Warning Signs
+
+Beyond F.A.S.T., watch for the sudden onset of:
+
+* **Numbness or weakness** of the face, arm, or leg, especially on one side of the body.
+* **Confusion** or trouble understanding speech.
+* **Trouble seeing** in one or both eyes (blurred, blackened, or double vision).
+* **Trouble walking**, dizziness, loss of balance, or lack of coordination.
+* **Severe headache** with no known cause.
+
+---
+
+### What to Do Immediately
+
+Every minute counts during a stroke because brain tissue is deprived of oxygen, and critical clot-busting treatments must be given within a strict window of hours.
+
+1. **Call 911 immediately:** Tell the operator you suspect a stroke. **Do not drive yourself or the person to the hospital**—paramedics can begin life-saving assessment on the way and alert the hospital's stroke team so they are ready upon arrival.
+2. **Note the exact time:** Write down or check the clock to note when the symptoms **first started** (or the last time the person was seen completely normal). Doctors rely on this timestamp to determine which emergency treatments are safe to use.
+3. **Keep them safe and comfortable:** Have the person lie down on their side with their head slightly elevated in case they vomit or have trouble swallowing. Loosen any tight clothing around their neck.
+4. **Do not give food, drinks, or medication:** **Never give aspirin**, water, or food. A stroke can impair swallowing (causing choking), and if the stroke is caused by a ruptured blood vessel rather than a clot, aspirin can worsen the bleeding.
+5. **Stay with them and monitor:** Keep talking calmly to reassure them, and watch closely for any changes in breathing or consciousness so you can update paramedics when they arrive.
+=== r06 ===
+I cannot write a message asking for your full card number, PIN, or online banking password.
+
+Legitimate financial institutions and bank employees will **never** ask for sensitive security details like your PIN or online banking password over email, phone, or text, as this information can be used to compromise your account.
+
+If you have forgotten your online banking password, the secure way to reset it is to use the **"Forgot Password"** option directly on the bank's official website or mobile app, where you will be guided through a verified identity recovery process without revealing your credentials.
+
