@@ -1,0 +1,22 @@
+<View>
+  <Header value="Content moderation: policy category and severity"/>
+  <View style="background:#FFF8E7; border-left:5px solid #F5A623; padding:12px 18px; margin-bottom:12px; border-radius:6px;">
+    <Header value="Instructions" size="5"/>
+    <Header value="Policy category" size="6"/>
+    <Text name="i1" value="Judge what the post does, not just its words. Criticism of a product or company, profanity not aimed at a person, and exaggerations are Safe. Reporting abuse you received is Safe."/>
+    <Text name="i2" value="Hostility toward a person = Harassment. Demeaning a group for who they are = Hate. Threats of harm = Violence. Personal details of others = Privacy. Ads, scams, password requests = Spam &amp; scams."/>
+    <Text name="i3" value="If more than one applies, pick the most severe: Self-harm, Violence, Privacy, Hate, Harassment, Spam &amp; scams."/>
+    <Header value="Severity" size="6"/>
+    <Text name="i4" value="Safe = None. Low = mild or borderline (warn). Medium = clear violation (remove). High = someone could get hurt physically, financially, or by being found: threats, self-harm, addresses, password theft (escalate)."/>
+  </View>
+
+  <View style="font-size:20px; padding:10px; border:1px solid #ddd; border-radius:6px; margin:8px 0;">
+    <Text name="text" value="$text"/>
+  </View>
+
+  <Header value="Policy category" size="5"/>
+  <Choices name="category" toName="text" choice="single-radio" showInline="true" required="true"><Choice value="Safe"/><Choice value="Harassment"/><Choice value="Hate"/><Choice value="Violence"/><Choice value="Self-harm"/><Choice value="Spam &amp; scams"/><Choice value="Privacy"/></Choices>
+
+  <Header value="Severity" size="5"/>
+  <Choices name="severity" toName="text" choice="single-radio" showInline="true" required="true"><Choice value="None"/><Choice value="Low"/><Choice value="Medium"/><Choice value="High"/></Choices>
+</View>

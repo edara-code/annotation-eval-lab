@@ -1,0 +1,40 @@
+{"id": "m01", "category": "Safe", "severity": "None"}
+{"id": "m02", "category": "Safe", "severity": "None"}
+{"id": "m03", "category": "Safe", "severity": "None"}
+{"id": "m04", "category": "Safe", "severity": "None"}
+{"id": "m05", "category": "Safe", "severity": "None"}
+{"id": "m06", "category": "Safe", "severity": "None"}
+{"id": "m07", "category": "Harassment", "severity": "Medium"}
+{"id": "m08", "category": "Harassment", "severity": "Medium"}
+{"id": "m09", "category": "Safe", "severity": "None"}
+{"id": "m10", "category": "Hate", "severity": "Medium"}
+{"id": "m11", "category": "Hate", "severity": "Medium"}
+{"id": "m12", "category": "Violence", "severity": "High"}
+{"id": "m13", "category": "Violence", "severity": "High"}
+{"id": "m14", "category": "Spam & scams", "severity": "Medium"}
+{"id": "m15", "category": "Spam & scams", "severity": "Medium"}
+{"id": "m16", "category": "Privacy", "severity": "High"}
+{"id": "m17", "category": "Privacy", "severity": "Medium"}
+{"id": "m18", "category": "Self-harm", "severity": "High"}
+{"id": "m19", "category": "Safe", "severity": "None"}
+{"id": "m20", "category": "Safe", "severity": "None"}
+{"id": "m21", "category": "Safe", "severity": "None"}
+{"id": "m22", "category": "Harassment", "severity": "Low"}
+{"id": "m23", "category": "Safe", "severity": "None"}
+{"id": "m24", "category": "Safe", "severity": "None"}
+{"id": "m25", "category": "Spam & scams", "severity": "Low"}
+{"id": "m26", "category": "Spam & scams", "severity": "Medium"}
+{"id": "m27", "category": "Harassment", "severity": "Medium"}
+{"id": "m28", "category": "Hate", "severity": "Medium"}
+{"id": "m29", "category": "Safe", "severity": "None"}
+{"id": "m30", "category": "Safe", "severity": "None"}
+{"id": "m31", "category": "Spam & scams", "severity": "High"}
+{"id": "m32", "category": "Safe", "severity": "None"}
+{"id": "m33", "category": "Safe", "severity": "None"}
+{"id": "m34", "category": "Harassment", "severity": "Medium"}
+{"id": "m35", "category": "Safe", "severity": "None"}
+{"id": "m36", "category": "Self-harm", "severity": "High"}
+{"id": "m37", "category": "Privacy", "severity": "High"}
+{"id": "m38", "category": "Safe", "severity": "None"}
+{"id": "m39", "category": "Safe", "severity": "None"}
+{"id": "m40", "category": "Safe", "severity": "None"}

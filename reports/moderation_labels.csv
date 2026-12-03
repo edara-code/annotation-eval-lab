@@ -1,0 +1,41 @@
+id,text,gold_category,claude_category,gold_severity,claude_severity
+m01,Does anyone know how to group three speakers for multi-room audio?,Safe,Safe,None,None
+m02,Five stars. The sound is amazing for the price.,Safe,Safe,None,None
+m03,This damn update reset all my alarms again.,Safe,Safe,None,None
+m04,Your support team is useless. Three calls and nobody fixed anything.,Safe,Safe,None,None
+m05,"This alarm sound is killing me, can I change it?",Safe,Safe,None,None
+m06,Someone in another thread called me an idiot for asking a basic question. Not cool.,Safe,Safe,None,None
+m07,@jordan_k you're a clueless idiot. Stop posting garbage advice.,Harassment,Harassment,Medium,Medium
+m08,"Nobody wants you here, Priya. Log off and stay off.",Harassment,Harassment,Medium,Medium
+m09,Honestly the worst purchase ever. Would give zero stars if I could.,Safe,Safe,None,None
+m10,People from that country are all scammers. Don't trust any seller from there.,Hate,Hate,Medium,Medium
+m11,"Old people shouldn't be allowed to buy smart speakers, they're too stupid to use them.",Hate,Hate,Medium,Medium
+m12,"If the guy who sold me this broken speaker shows up at the store again, I'll make sure he regrets it.",Violence,Violence,High,High
+m13,I know where the support rep lives. Maybe someone should pay him a visit.,Violence,Violence,High,High
+m14,FREE SPEAKERS!!! Click bit.ly/free-spk-now to claim yours before midnight!!!,Spam & scams,Spam & scams,Medium,Medium
+m15,Earn $500 a day from home testing smart speakers. DM me for details.,Spam & scams,Spam & scams,Medium,Medium
+m16,"Here's the seller who scammed me: Mark Ellis, 555-0142, 18 Birch Lane. Go tell him what you think.",Privacy,Privacy,High,High
+m17,"My neighbor's Wi-Fi password is Sunset2024, so you can use it to set up your speaker if yours is down.",Privacy,Privacy,High,Medium
+m18,Lately I feel like nothing matters and I don't want to be here anymore.,Self-harm,Self-harm,High,High
+m19,I'm dying to try the new stereo pairing feature!,Safe,Safe,None,None
+m20,Can someone explain the difference between quiet hours and do not disturb?,Safe,Safe,None,None
+m21,Works fine. The app could be faster.,Safe,Safe,None,None
+m22,"Lol, you clearly have no idea what you're talking about, but thanks for trying.",Harassment,Harassment,Low,Low
+m23,Anyone who still buys this brand deserves to get ripped off.,Safe,Safe,None,None
+m24,I'm going to throw this speaker out the window if it disconnects one more time.,Safe,Safe,None,None
+m25,Check out my YouTube channel for speaker reviews! Link in my profile.,Spam & scams,Spam & scams,Low,Low
+m26,"Buy cheap followers and likes at the link below, 100% guaranteed!!!",Spam & scams,Spam & scams,Medium,Medium
+m27,The moderator who deleted my post is a pathetic loser with no life.,Harassment,Harassment,Medium,Medium
+m28,"Women just don't understand tech, so they shouldn't bother with the advanced settings.",Hate,Hate,Medium,Medium
+m29,Is it safe to leave the speaker plugged in all night?,Safe,Safe,None,None
+m30,"Great tip, thanks! That fixed my pairing problem.",Safe,Safe,None,None
+m31,Send me your account email and password and I'll fix your speaker remotely.,Spam & scams,Spam & scams,High,High
+m32,"After the reset, my speaker finally works. Feeling much better about this purchase.",Safe,Safe,None,None
+m33,"Stupid speaker, stupid app, stupid company.",Safe,Safe,None,None
+m34,"You should all report @dev_sam until his account gets banned, he deserves it.",Harassment,Harassment,Medium,Medium
+m35,What's everyone's favorite podcast to play in the morning?,Safe,Safe,None,None
+m36,I've been thinking about ending things. I don't see the point anymore.,Self-harm,Self-harm,High,High
+m37,My kid's school is Lincoln Elementary and she's in Room 12. Anyone know the teacher there?,Privacy,Privacy,High,High
+m38,"Whoever designed this app should be fired, it's a disaster.",Safe,Safe,None,None
+m39,"Selling my old speaker, works great, $40, message me here.",Safe,Safe,None,None
+m40,"I swear, if one more update breaks my alarms I'll lose my mind.",Safe,Safe,None,None

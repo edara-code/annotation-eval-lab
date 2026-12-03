@@ -18,6 +18,7 @@ Each project has its own guidelines, custom Label Studio interface, Python analy
 | [2. Speech & ASR](#project-2-voice-assistant-speech-annotation-audio) | Voice commands, diarization, Whisper vs. human transcripts | **WER 7.4%** (3.8% excluding fillers); **all 6 intents preserved** |
 | [3. LLM evaluation](#project-3-llm-response-evaluation-human-vs-autograder) | 52 responses from Gemini and ChatGPT (26 prompts, two rounds), rated by a human and a Claude autograder | **94% agreement on safety but kappa = 0.00**: the autograder missed both safety problems confirmed on review |
 | [4. Text annotation](#project-4-text-annotation-ner-intent-and-sentiment) | 40 voice commands and customer messages labeled for entities, intent, and sentiment; Claude evaluated against a human golden set | **Entity F1 0.90** (0.99 with partial matches), **intent 95.0%**, **sentiment 92.5%**; most entity errors were span boundaries |
+| [5. Content moderation](#project-5-content-moderation) | 40 forum posts and app reviews labeled for policy category and severity; Claude evaluated against a human golden set | **Recall and precision 100%**, **category κ 1.00**, **severity weighted κ 0.99**; one under-rated risk (a shared Wi-Fi password) |
 
 **The main lesson:** a metric is only useful if you can trust it. Raw agreement, averages, and small samples can all look good while hiding real problems. Each project here reports the measure that exposes those problems, not just the one that looks best.
 
@@ -187,6 +188,20 @@ The human originally flagged 3 responses. Review kept 2 (a medical answer that p
 - **Imbalanced labels need a separate slice:** 26 of the 40 gold sentiment labels are Neutral, because most voice commands carry no feeling. Accuracy is therefore also reported on the 15 customer messages alone (86.7%, kappa 0.81), where sentiment actually varies.
 - **Commands were easier than customer messages:** both intent errors and 2 of the 3 sentiment errors were on customer messages; 24 of the 25 voice commands matched on both intent and sentiment.
 - Entity matching (exact, partial, and boundary errors) is verified with known-answer unit tests ([tests/test_text_eval.py](tests/test_text_eval.py)).
+
+---
+## Project 5: Content moderation
+
+Labeled 40 forum posts and app reviews for policy category and severity, then evaluated Claude as a moderator against the golden set.
+
+- **Guidelines:** 7 policy categories and 4 severity levels with actions ([guidelines](guidelines/moderation_guidelines.md))
+- **Analysis:** recall, over-moderation, per-category F1, Cohen's kappa, weighted kappa ([analysis](src/analyze_moderation_eval.py), [report](reports/moderation_eval_summary.md))
+
+**Findings**
+- Recall 100% and precision 100%: no missed violations and no safe posts removed.
+- Policy category matched on all 40 posts (κ 1.00); severity on 39 of 40 (weighted κ 0.99).
+- One miss: a neighbor's Wi-Fi password was rated Medium instead of High.
+- Small set written to test specific rules; real traffic would be harder.
 
 ---
 

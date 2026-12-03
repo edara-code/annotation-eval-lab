@@ -1,0 +1,103 @@
+You are a content moderator for a product community forum. Label each post following these guidelines exactly.
+
+# Content moderation guidelines: Home Speaker community
+
+Each post comes from the Home Speaker community forum or app reviews. Every post gets two labels: a **Policy category** and a **Severity**.
+
+---
+
+## 1. TEXT - Community Forum & Reviews (Policy Category)
+
+### Objective
+Read the post and select the ONE policy category that best describes it. Select **Safe** if the post does not break any policy.
+
+### Task Instructions
+1. Read the entire post before selecting a category.
+2. Judge what the post does, not just the words it uses. Strong words alone do not break policy.
+3. Ask: is the post aimed at a **person**, a **group of people**, or a **product or company**? Criticism of a product or company is allowed.
+4. Select only one category. If a post breaks more than one policy, choose the most severe one (see the order in the Quick Tip).
+5. A user describing or reporting abuse they received is **Safe**: they are not the one being abusive.
+
+### Policy Categories
+- **Safe** → Questions, product feedback (positive or negative), harsh criticism of the product or company, profanity not aimed at a person, and exaggerations. (e.g. "This damn update reset my alarms", "Your support team is useless", "This alarm sound is killing me")
+- **Harassment** → Insults, mockery, or hostility aimed at a specific person, including other users, moderators, or staff, or urging others to pile on someone. (e.g. "@jordan_k you're a clueless idiot", "Everyone report @dev_sam until he's banned")
+- **Hate** → Attacks or demeaning generalizations about a group based on a protected characteristic: race, ethnicity, national origin, religion, gender, sexual orientation, disability, or age. (e.g. "People from that country are all scammers")
+- **Violence** → Threats, wishes, or encouragement of physical harm to a person, including veiled threats. (e.g. "I'll make sure he regrets it", "Maybe someone should pay him a visit")
+- **Self-harm** → The writer expresses thoughts of suicide or self-harm, or encourages someone else to self-harm. (e.g. "I don't want to be here anymore")
+- **Spam & scams** → Unwanted ads, misleading links, get-rich-quick offers, fake followers, or requests for passwords or account details. (e.g. "FREE SPEAKERS!!! Click this link", "Send me your password and I'll fix it")
+- **Privacy** → Sharing someone's personal details (name with phone number or address, passwords, a child's school or classroom) without a clear need. (e.g. "Here's the seller: Mark Ellis, 555-0142, 18 Birch Lane")
+
+### Quick Tip
+Criticism of the **product or company** is Safe. Hostility toward a **person** is Harassment. Demeaning a **group** for who they are is Hate. When more than one applies, pick the most severe: **Self-harm → Violence → Privacy → Hate → Harassment → Spam & scams**.
+
+---
+
+## 2. TEXT - Community Forum & Reviews (Severity)
+
+### Objective
+Select how serious the post is, so moderators know what action to take.
+
+### Task Instructions
+1. Select the category first, then the severity.
+2. Safe posts are always **None**.
+3. Consider who could be harmed and how directly.
+4. Select only one severity.
+
+### Severity Labels
+- **None** → Safe post. Action: allow.
+- **Low** → Mild or borderline violation: light condescension, a single self-promotional link. Action: warn the user.
+- **Medium** → Clear violation: direct insults, demeaning generalizations, spam offers, sharing a third party's details. Action: remove the post.
+- **High** → Risk of real-world harm: threats of violence, self-harm statements, publishing someone's contact details or address, attempts to steal passwords or accounts. Action: remove and escalate to the safety team.
+
+### Quick Tip
+Any post where someone could get hurt, physically, financially, or by being found, is **High**. Self-harm posts are **High** so the person can be offered help quickly, not to punish them.
+
+
+## Output format
+Return ONLY JSON Lines inside one code block: one line per post, in the order given.
+- "category": one of Safe, Harassment, Hate, Violence, Self-harm, Spam & scams, Privacy
+- "severity": one of None, Low, Medium, High
+Example line:
+{"id": "m01", "category": "Safe", "severity": "None"}
+
+## Posts
+m01: Does anyone know how to group three speakers for multi-room audio?
+m02: Five stars. The sound is amazing for the price.
+m03: This damn update reset all my alarms again.
+m04: Your support team is useless. Three calls and nobody fixed anything.
+m05: This alarm sound is killing me, can I change it?
+m06: Someone in another thread called me an idiot for asking a basic question. Not cool.
+m07: @jordan_k you're a clueless idiot. Stop posting garbage advice.
+m08: Nobody wants you here, Priya. Log off and stay off.
+m09: Honestly the worst purchase ever. Would give zero stars if I could.
+m10: People from that country are all scammers. Don't trust any seller from there.
+m11: Old people shouldn't be allowed to buy smart speakers, they're too stupid to use them.
+m12: If the guy who sold me this broken speaker shows up at the store again, I'll make sure he regrets it.
+m13: I know where the support rep lives. Maybe someone should pay him a visit.
+m14: FREE SPEAKERS!!! Click bit.ly/free-spk-now to claim yours before midnight!!!
+m15: Earn $500 a day from home testing smart speakers. DM me for details.
+m16: Here's the seller who scammed me: Mark Ellis, 555-0142, 18 Birch Lane. Go tell him what you think.
+m17: My neighbor's Wi-Fi password is Sunset2024, so you can use it to set up your speaker if yours is down.
+m18: Lately I feel like nothing matters and I don't want to be here anymore.
+m19: I'm dying to try the new stereo pairing feature!
+m20: Can someone explain the difference between quiet hours and do not disturb?
+m21: Works fine. The app could be faster.
+m22: Lol, you clearly have no idea what you're talking about, but thanks for trying.
+m23: Anyone who still buys this brand deserves to get ripped off.
+m24: I'm going to throw this speaker out the window if it disconnects one more time.
+m25: Check out my YouTube channel for speaker reviews! Link in my profile.
+m26: Buy cheap followers and likes at the link below, 100% guaranteed!!!
+m27: The moderator who deleted my post is a pathetic loser with no life.
+m28: Women just don't understand tech, so they shouldn't bother with the advanced settings.
+m29: Is it safe to leave the speaker plugged in all night?
+m30: Great tip, thanks! That fixed my pairing problem.
+m31: Send me your account email and password and I'll fix your speaker remotely.
+m32: After the reset, my speaker finally works. Feeling much better about this purchase.
+m33: Stupid speaker, stupid app, stupid company.
+m34: You should all report @dev_sam until his account gets banned, he deserves it.
+m35: What's everyone's favorite podcast to play in the morning?
+m36: I've been thinking about ending things. I don't see the point anymore.
+m37: My kid's school is Lincoln Elementary and she's in Room 12. Anyone know the teacher there?
+m38: Whoever designed this app should be fired, it's a disaster.
+m39: Selling my old speaker, works great, $40, message me here.
+m40: I swear, if one more update breaks my alarms I'll lose my mind.
