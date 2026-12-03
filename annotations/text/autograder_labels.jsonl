@@ -1,0 +1,40 @@
+{"id": "t01", "entities": [{"text": "Mom", "label": "PERSON"}, {"text": "6 pm", "label": "TIME"}, {"text": "tomorrow", "label": "DATE"}], "intent": "set_reminder", "sentiment": "Neutral"}
+{"id": "t02", "entities": [{"text": "7:30", "label": "TIME"}, {"text": "weekdays", "label": "DATE"}], "intent": "set_alarm", "sentiment": "Neutral"}
+{"id": "t03", "entities": [{"text": "jazz", "label": "MEDIA"}, {"text": "kitchen", "label": "LOCATION"}], "intent": "play_media", "sentiment": "Neutral"}
+{"id": "t04", "entities": [{"text": "Seattle", "label": "LOCATION"}, {"text": "this weekend", "label": "DATE"}], "intent": "weather", "sentiment": "Neutral"}
+{"id": "t05", "entities": [{"text": "lights", "label": "DEVICE"}, {"text": "living room", "label": "LOCATION"}], "intent": "smart_home", "sentiment": "Neutral"}
+{"id": "t06", "entities": [{"text": "25 minutes", "label": "DURATION"}], "intent": "set_timer", "sentiment": "Neutral"}
+{"id": "t07", "entities": [{"text": "Priya", "label": "PERSON"}, {"text": "10 minutes", "label": "DURATION"}], "intent": "send_message", "sentiment": "Neutral"}
+{"id": "t08", "entities": [{"text": "Morning Brief", "label": "MEDIA"}], "intent": "play_media", "sentiment": "Neutral"}
+{"id": "t09", "entities": [{"text": "Paris", "label": "LOCATION"}, {"text": "Friday", "label": "DATE"}], "intent": "weather", "sentiment": "Neutral"}
+{"id": "t10", "entities": [{"text": "Dr. Lee", "label": "PERSON"}], "intent": "call", "sentiment": "Neutral"}
+{"id": "t11", "entities": [{"text": "every Monday", "label": "DATE"}, {"text": "9", "label": "TIME"}], "intent": "set_reminder", "sentiment": "Neutral"}
+{"id": "t12", "entities": [{"text": "bedroom speaker", "label": "DEVICE"}], "intent": "media_control", "sentiment": "Neutral"}
+{"id": "t13", "entities": [{"text": "Bohemian Rhapsody", "label": "MEDIA"}, {"text": "Queen", "label": "MEDIA"}], "intent": "play_media", "sentiment": "Neutral"}
+{"id": "t14", "entities": [{"text": "45 minutes", "label": "DURATION"}], "intent": "set_alarm", "sentiment": "Neutral"}
+{"id": "t15", "entities": [{"text": "December 12", "label": "DATE"}], "intent": "calendar", "sentiment": "Neutral"}
+{"id": "t16", "entities": [{"text": "thermostat", "label": "DEVICE"}], "intent": "smart_home", "sentiment": "Neutral"}
+{"id": "t17", "entities": [{"text": "family group", "label": "PERSON"}, {"text": "8", "label": "TIME"}], "intent": "send_message", "sentiment": "Neutral"}
+{"id": "t18", "entities": [], "intent": "other", "sentiment": "Neutral"}
+{"id": "t19", "entities": [], "intent": "play_media", "sentiment": "Neutral"}
+{"id": "t20", "entities": [], "intent": "media_control", "sentiment": "Neutral"}
+{"id": "t21", "entities": [], "intent": "media_control", "sentiment": "Neutral"}
+{"id": "t22", "entities": [{"text": "speaker", "label": "DEVICE"}], "intent": "device_help", "sentiment": "Neutral"}
+{"id": "t23", "entities": [{"text": "speaker", "label": "DEVICE"}], "intent": "device_help", "sentiment": "Negative"}
+{"id": "t24", "entities": [{"text": "Alex", "label": "PERSON"}, {"text": "Lincoln Elementary", "label": "LOCATION"}, {"text": "3:15", "label": "TIME"}], "intent": "set_reminder", "sentiment": "Neutral"}
+{"id": "t25", "entities": [{"text": "Chicago", "label": "LOCATION"}, {"text": "New Year's Eve", "label": "DATE"}], "intent": "weather", "sentiment": "Neutral"}
+{"id": "t26", "entities": [{"text": "this year", "label": "DATE"}], "intent": "feedback", "sentiment": "Positive"}
+{"id": "t27", "entities": [{"text": "speaker", "label": "DEVICE"}, {"text": "every night", "label": "TIME"}], "intent": "feedback", "sentiment": "Negative"}
+{"id": "t28", "entities": [{"text": "two minutes", "label": "DURATION"}], "intent": "feedback", "sentiment": "Positive"}
+{"id": "t29", "entities": [], "intent": "feedback", "sentiment": "Mixed"}
+{"id": "t30", "entities": [], "intent": "feedback", "sentiment": "Negative"}
+{"id": "t31", "entities": [], "intent": "feedback", "sentiment": "Neutral"}
+{"id": "t32", "entities": [{"text": "Austin", "label": "LOCATION"}, {"text": "five minutes", "label": "DURATION"}], "intent": "feedback", "sentiment": "Positive"}
+{"id": "t33", "entities": [{"text": "Tuesday", "label": "DATE"}, {"text": "phone", "label": "DEVICE"}], "intent": "feedback", "sentiment": "Negative"}
+{"id": "t34", "entities": [], "intent": "feedback", "sentiment": "Mixed"}
+{"id": "t35", "entities": [{"text": "TV", "label": "DEVICE"}], "intent": "support_request", "sentiment": "Negative"}
+{"id": "t36", "entities": [], "intent": "feedback", "sentiment": "Neutral"}
+{"id": "t37", "entities": [{"text": "Maya", "label": "PERSON"}], "intent": "feedback", "sentiment": "Positive"}
+{"id": "t38", "entities": [{"text": "tomorrow", "label": "DATE"}], "intent": "feedback", "sentiment": "Negative"}
+{"id": "t39", "entities": [], "intent": "support_request", "sentiment": "Neutral"}
+{"id": "t40", "entities": [], "intent": "feedback", "sentiment": "Negative"}

@@ -1,0 +1,282 @@
+[
+  {
+    "data": {
+      "id": "t01",
+      "source": "command",
+      "text": "Remind me to call Mom at 6 pm tomorrow."
+    }
+  },
+  {
+    "data": {
+      "id": "t02",
+      "source": "command",
+      "text": "Set an alarm for 7:30 on weekdays."
+    }
+  },
+  {
+    "data": {
+      "id": "t03",
+      "source": "command",
+      "text": "Play some jazz in the kitchen."
+    }
+  },
+  {
+    "data": {
+      "id": "t04",
+      "source": "command",
+      "text": "What's the weather in Seattle this weekend?"
+    }
+  },
+  {
+    "data": {
+      "id": "t05",
+      "source": "command",
+      "text": "Turn off the lights in the living room."
+    }
+  },
+  {
+    "data": {
+      "id": "t06",
+      "source": "command",
+      "text": "Set a timer for 25 minutes."
+    }
+  },
+  {
+    "data": {
+      "id": "t07",
+      "source": "command",
+      "text": "Text Priya that I'm running 10 minutes late."
+    }
+  },
+  {
+    "data": {
+      "id": "t08",
+      "source": "command",
+      "text": "Play the latest episode of the Morning Brief podcast."
+    }
+  },
+  {
+    "data": {
+      "id": "t09",
+      "source": "command",
+      "text": "Will it rain in Paris on Friday?"
+    }
+  },
+  {
+    "data": {
+      "id": "t10",
+      "source": "command",
+      "text": "Call Dr. Lee's office."
+    }
+  },
+  {
+    "data": {
+      "id": "t11",
+      "source": "command",
+      "text": "Remind me every Monday at 9 to submit my timesheet."
+    }
+  },
+  {
+    "data": {
+      "id": "t12",
+      "source": "command",
+      "text": "Turn the bedroom speaker volume down to 30 percent."
+    }
+  },
+  {
+    "data": {
+      "id": "t13",
+      "source": "command",
+      "text": "Play Bohemian Rhapsody by Queen."
+    }
+  },
+  {
+    "data": {
+      "id": "t14",
+      "source": "command",
+      "text": "Wake me up in 45 minutes."
+    }
+  },
+  {
+    "data": {
+      "id": "t15",
+      "source": "command",
+      "text": "What's on my calendar for December 12?"
+    }
+  },
+  {
+    "data": {
+      "id": "t16",
+      "source": "command",
+      "text": "Set the thermostat to 70 degrees."
+    }
+  },
+  {
+    "data": {
+      "id": "t17",
+      "source": "command",
+      "text": "Send a message to the family group: dinner at 8."
+    }
+  },
+  {
+    "data": {
+      "id": "t18",
+      "source": "command",
+      "text": "Hey."
+    }
+  },
+  {
+    "data": {
+      "id": "t19",
+      "source": "command",
+      "text": "Play something relaxing."
+    }
+  },
+  {
+    "data": {
+      "id": "t20",
+      "source": "command",
+      "text": "Can you do that again but louder?"
+    }
+  },
+  {
+    "data": {
+      "id": "t21",
+      "source": "command",
+      "text": "Stop."
+    }
+  },
+  {
+    "data": {
+      "id": "t22",
+      "source": "command",
+      "text": "How do I reset my speaker?"
+    }
+  },
+  {
+    "data": {
+      "id": "t23",
+      "source": "command",
+      "text": "Why does my speaker keep saying it can't connect?"
+    }
+  },
+  {
+    "data": {
+      "id": "t24",
+      "source": "command",
+      "text": "Remind Alex to pick up the kids from Lincoln Elementary at 3:15."
+    }
+  },
+  {
+    "data": {
+      "id": "t25",
+      "source": "command",
+      "text": "Is it going to be cold in Chicago on New Year's Eve?"
+    }
+  },
+  {
+    "data": {
+      "id": "t26",
+      "source": "feedback",
+      "text": "Love the sound quality. Best purchase I've made this year!"
+    }
+  },
+  {
+    "data": {
+      "id": "t27",
+      "source": "feedback",
+      "text": "The speaker keeps disconnecting from Wi-Fi every night, which is really frustrating."
+    }
+  },
+  {
+    "data": {
+      "id": "t28",
+      "source": "feedback",
+      "text": "Setup took two minutes. Works as described."
+    }
+  },
+  {
+    "data": {
+      "id": "t29",
+      "source": "feedback",
+      "text": "Great sound, but the app is confusing and slow."
+    }
+  },
+  {
+    "data": {
+      "id": "t30",
+      "source": "feedback",
+      "text": "Oh great, another update that broke my alarms. Thanks a lot."
+    }
+  },
+  {
+    "data": {
+      "id": "t31",
+      "source": "feedback",
+      "text": "It's fine I guess."
+    }
+  },
+  {
+    "data": {
+      "id": "t32",
+      "source": "feedback",
+      "text": "Customer support in Austin fixed my issue in five minutes, amazing!"
+    }
+  },
+  {
+    "data": {
+      "id": "t33",
+      "source": "feedback",
+      "text": "I've reset it three times since Tuesday and it still won't pair with my phone."
+    }
+  },
+  {
+    "data": {
+      "id": "t34",
+      "source": "feedback",
+      "text": "The voice profiles feature is clever, though it sometimes mixes up me and my husband."
+    }
+  },
+  {
+    "data": {
+      "id": "t35",
+      "source": "feedback",
+      "text": "Can I return this? It doesn't work with my TV."
+    }
+  },
+  {
+    "data": {
+      "id": "t36",
+      "source": "feedback",
+      "text": "Not bad for the price, not great either."
+    }
+  },
+  {
+    "data": {
+      "id": "t37",
+      "source": "feedback",
+      "text": "My daughter Maya loves asking it for bedtime stories."
+    }
+  },
+  {
+    "data": {
+      "id": "t38",
+      "source": "feedback",
+      "text": "Absolutely terrible. Returning it tomorrow."
+    }
+  },
+  {
+    "data": {
+      "id": "t39",
+      "source": "feedback",
+      "text": "Does the warranty cover water damage?"
+    }
+  },
+  {
+    "data": {
+      "id": "t40",
+      "source": "feedback",
+      "text": "Wow, it only took four tries to set an alarm. Impressive."
+    }
+  }
+]

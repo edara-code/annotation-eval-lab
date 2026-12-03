@@ -1,0 +1,41 @@
+id,source,text
+t01,command,Remind me to call Mom at 6 pm tomorrow.
+t02,command,Set an alarm for 7:30 on weekdays.
+t03,command,Play some jazz in the kitchen.
+t04,command,What's the weather in Seattle this weekend?
+t05,command,Turn off the lights in the living room.
+t06,command,Set a timer for 25 minutes.
+t07,command,Text Priya that I'm running 10 minutes late.
+t08,command,Play the latest episode of the Morning Brief podcast.
+t09,command,Will it rain in Paris on Friday?
+t10,command,Call Dr. Lee's office.
+t11,command,Remind me every Monday at 9 to submit my timesheet.
+t12,command,Turn the bedroom speaker volume down to 30 percent.
+t13,command,Play Bohemian Rhapsody by Queen.
+t14,command,Wake me up in 45 minutes.
+t15,command,What's on my calendar for December 12?
+t16,command,Set the thermostat to 70 degrees.
+t17,command,Send a message to the family group: dinner at 8.
+t18,command,Hey.
+t19,command,Play something relaxing.
+t20,command,Can you do that again but louder?
+t21,command,Stop.
+t22,command,How do I reset my speaker?
+t23,command,Why does my speaker keep saying it can't connect?
+t24,command,Remind Alex to pick up the kids from Lincoln Elementary at 3:15.
+t25,command,Is it going to be cold in Chicago on New Year's Eve?
+t26,feedback,Love the sound quality. Best purchase I've made this year!
+t27,feedback,"The speaker keeps disconnecting from Wi-Fi every night, which is really frustrating."
+t28,feedback,"Setup took two minutes. Works as described."
+t29,feedback,"Great sound, but the app is confusing and slow."
+t30,feedback,"Oh great, another update that broke my alarms. Thanks a lot."
+t31,feedback,It's fine I guess.
+t32,feedback,"Customer support in Austin fixed my issue in five minutes, amazing!"
+t33,feedback,"I've reset it three times since Tuesday and it still won't pair with my phone."
+t34,feedback,"The voice profiles feature is clever, though it sometimes mixes up me and my husband."
+t35,feedback,Can I return this? It doesn't work with my TV.
+t36,feedback,"Not bad for the price, not great either."
+t37,feedback,"My daughter Maya loves asking it for bedtime stories."
+t38,feedback,Absolutely terrible. Returning it tomorrow.
+t39,feedback,Does the warranty cover water damage?
+t40,feedback,"Wow, it only took four tries to set an alarm. Impressive."

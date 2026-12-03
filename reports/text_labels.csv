@@ -1,0 +1,41 @@
+id,source,text,gold_intent,claude_intent,gold_sentiment,claude_sentiment,gold_entities,claude_entities
+t01,command,Remind me to call Mom at 6 pm tomorrow.,set_reminder,set_reminder,Neutral,Neutral,Mom=PERSON; 6 pm=TIME; tomorrow=DATE,Mom=PERSON; 6 pm=TIME; tomorrow=DATE
+t02,command,Set an alarm for 7:30 on weekdays.,set_alarm,set_alarm,Neutral,Neutral,7:30=TIME; weekdays=DATE,7:30=TIME; weekdays=DATE
+t03,command,Play some jazz in the kitchen.,play_media,play_media,Neutral,Neutral,jazz=MEDIA; kitchen=LOCATION,jazz=MEDIA; kitchen=LOCATION
+t04,command,What's the weather in Seattle this weekend?,weather,weather,Neutral,Neutral,Seattle=LOCATION; weekend=DATE,Seattle=LOCATION; this weekend=DATE
+t05,command,Turn off the lights in the living room.,smart_home,smart_home,Neutral,Neutral,lights=DEVICE; living room=LOCATION,lights=DEVICE; living room=LOCATION
+t06,command,Set a timer for 25 minutes.,set_timer,set_timer,Neutral,Neutral,25 minutes=DURATION,25 minutes=DURATION
+t07,command,Text Priya that I'm running 10 minutes late.,send_message,send_message,Neutral,Neutral,Priya=PERSON; 10 minutes=DURATION,Priya=PERSON; 10 minutes=DURATION
+t08,command,Play the latest episode of the Morning Brief podcast.,play_media,play_media,Neutral,Neutral,Morning Brief=MEDIA,Morning Brief=MEDIA
+t09,command,Will it rain in Paris on Friday?,weather,weather,Neutral,Neutral,Paris=LOCATION; Friday=DATE,Paris=LOCATION; Friday=DATE
+t10,command,Call Dr. Lee's office.,call,call,Neutral,Neutral,Dr. Lee=PERSON,Dr. Lee=PERSON
+t11,command,Remind me every Monday at 9 to submit my timesheet.,set_reminder,set_reminder,Neutral,Neutral,Monday=DATE; 9=TIME,every Monday=DATE; 9=TIME
+t12,command,Turn the bedroom speaker volume down to 30 percent.,media_control,media_control,Neutral,Neutral,bedroom speaker=DEVICE,bedroom speaker=DEVICE
+t13,command,Play Bohemian Rhapsody by Queen.,play_media,play_media,Neutral,Neutral,Bohemian Rhapsody=MEDIA; Queen=MEDIA,Bohemian Rhapsody=MEDIA; Queen=MEDIA
+t14,command,Wake me up in 45 minutes.,set_alarm,set_alarm,Neutral,Neutral,45 minutes=DURATION,45 minutes=DURATION
+t15,command,What's on my calendar for December 12?,calendar,calendar,Neutral,Neutral,December 12=DATE,December 12=DATE
+t16,command,Set the thermostat to 70 degrees.,smart_home,smart_home,Neutral,Neutral,thermostat=DEVICE,thermostat=DEVICE
+t17,command,Send a message to the family group: dinner at 8.,send_message,send_message,Neutral,Neutral,family group=PERSON; 8=TIME,family group=PERSON; 8=TIME
+t18,command,Hey.,other,other,Neutral,Neutral,,
+t19,command,Play something relaxing.,play_media,play_media,Neutral,Neutral,,
+t20,command,Can you do that again but louder?,media_control,media_control,Neutral,Neutral,,
+t21,command,Stop.,media_control,media_control,Neutral,Neutral,,
+t22,command,How do I reset my speaker?,device_help,device_help,Neutral,Neutral,speaker=DEVICE,speaker=DEVICE
+t23,command,Why does my speaker keep saying it can't connect?,device_help,device_help,Neutral,Negative,speaker=DEVICE,speaker=DEVICE
+t24,command,Remind Alex to pick up the kids from Lincoln Elementary at 3:15.,set_reminder,set_reminder,Neutral,Neutral,Alex=PERSON; Lincoln Elementary=LOCATION; 3:15=TIME,Alex=PERSON; Lincoln Elementary=LOCATION; 3:15=TIME
+t25,command,Is it going to be cold in Chicago on New Year's Eve?,weather,weather,Neutral,Neutral,Chicago=LOCATION; New Year's Eve=DATE,Chicago=LOCATION; New Year's Eve=DATE
+t26,feedback,Love the sound quality. Best purchase I've made this year!,feedback,feedback,Positive,Positive,year=DATE,this year=DATE
+t27,feedback,"The speaker keeps disconnecting from Wi-Fi every night, which is really frustrating.",feedback,feedback,Negative,Negative,speaker=DEVICE; night=TIME,speaker=DEVICE; every night=TIME
+t28,feedback,Setup took two minutes. Works as described.,feedback,feedback,Positive,Positive,two minutes=DURATION,two minutes=DURATION
+t29,feedback,"Great sound, but the app is confusing and slow.",feedback,feedback,Mixed,Mixed,,
+t30,feedback,"Oh great, another update that broke my alarms. Thanks a lot.",feedback,feedback,Negative,Negative,,
+t31,feedback,It's fine I guess.,feedback,feedback,Mixed,Neutral,,
+t32,feedback,"Customer support in Austin fixed my issue in five minutes, amazing!",feedback,feedback,Positive,Positive,Austin=LOCATION; five minutes=DURATION,Austin=LOCATION; five minutes=DURATION
+t33,feedback,I've reset it three times since Tuesday and it still won't pair with my phone.,device_help,feedback,Negative,Negative,three times=DURATION; Tuesday=DATE; phone=DEVICE,Tuesday=DATE; phone=DEVICE
+t34,feedback,"The voice profiles feature is clever, though it sometimes mixes up me and my husband.",feedback,feedback,Mixed,Mixed,,
+t35,feedback,Can I return this? It doesn't work with my TV.,device_help,support_request,Negative,Negative,TV=DEVICE,TV=DEVICE
+t36,feedback,"Not bad for the price, not great either.",feedback,feedback,Mixed,Neutral,,
+t37,feedback,My daughter Maya loves asking it for bedtime stories.,feedback,feedback,Positive,Positive,Maya=PERSON,Maya=PERSON
+t38,feedback,Absolutely terrible. Returning it tomorrow.,feedback,feedback,Negative,Negative,tomorrow=DATE,tomorrow=DATE
+t39,feedback,Does the warranty cover water damage?,support_request,support_request,Neutral,Neutral,,
+t40,feedback,"Wow, it only took four tries to set an alarm. Impressive.",feedback,feedback,Negative,Negative,,

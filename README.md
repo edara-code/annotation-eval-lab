@@ -2,11 +2,11 @@
 
 **How do you know an AI system is right?** This lab works through that question end to end: write clear guidelines, collect human labels, measure their quality, and check whether automated graders and machine outputs agree with human judgment.
 
-It covers three kinds of AI evaluation work, each with its own guidelines, custom Label Studio interface, Python analysis, and unit-tested metrics.
+Each project has its own guidelines, custom Label Studio interface, Python analysis, and unit-tested metrics.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Label Studio](https://img.shields.io/badge/Label_Studio-FF7557?style=flat-square)
-![Tests](https://img.shields.io/badge/metric_tests-16_passing-2ea44f?style=flat-square)
+![Tests](https://img.shields.io/badge/metric_tests-passing-2ea44f?style=flat-square)
 
 ---
 
@@ -17,6 +17,7 @@ It covers three kinds of AI evaluation work, each with its own guidelines, custo
 | [1. Image annotation](#project-1-vehicle-bounding-box-annotation-image) | 43 vehicle boxes across 12 street images | **100% attribute completeness**; strong class imbalance (cars = 70% of boxes) |
 | [2. Speech & ASR](#project-2-voice-assistant-speech-annotation-audio) | Voice commands, diarization, Whisper vs. human transcripts | **WER 7.4%** (3.8% excluding fillers); **all 6 intents preserved** |
 | [3. LLM evaluation](#project-3-llm-response-evaluation-human-vs-autograder) | 52 responses from Gemini and ChatGPT (26 prompts, two rounds), rated by a human and a Claude autograder | **94% agreement on safety but kappa = 0.00**: the autograder missed both safety problems confirmed on review |
+| [4. Text annotation](#project-4-text-annotation-ner-intent-and-sentiment) | 40 voice commands and customer messages labeled for entities, intent, and sentiment; Claude evaluated against a human golden set | **Entity F1 0.90** (0.99 with partial matches), **intent 95.0%**, **sentiment 92.5%**; most entity errors were span boundaries |
 
 **The main lesson:** a metric is only useful if you can trust it. Raw agreement, averages, and small samples can all look good while hiding real problems. Each project here reports the measure that exposes those problems, not just the one that looks best.
 
@@ -43,9 +44,9 @@ Every project follows the same loop:
 | **Classes** | Car, Bus, Truck, Motorcycle |
 | **Attributes (per box)** | Occlusion (Yes/No), Truncation (Yes/No), both required |
 | **Data** | 12 street images ([DATASETS.md](DATASETS.md)) |
-| **Guidelines** | [guidelines/image_bbox.md](guidelines/image_bbox.md) |
+| **Guidelines** | Vehicle classes, box-drawing rules, and occlusion and truncation attributes, with edge cases ([guidelines](guidelines/image_bbox.md)) |
 | **Labeling interface** | [label_studio/vehicles_config.xml](label_studio/vehicles_config.xml) |
-| **Analysis** | [src/analyze_annotations.py](src/analyze_annotations.py) → [reports/round1_summary.md](reports/round1_summary.md) |
+| **Analysis** | Python script that checks the labels for completeness and summarizes classes and attributes ([analysis](src/analyze_annotations.py), [report](reports/round1_summary.md)) |
 
 ### Results
 - **43 boxes** across **12 images** (3.6 vehicles per image)
@@ -66,8 +67,8 @@ Every project follows the same loop:
 |---|---|
 | **Tasks** | Intent classification (8 intents), wake word (Hey Siri / Alexa / None), verbatim transcription, speaker diarization with per-segment transcripts |
 | **Data** | 6 voice commands recorded by the author, plus 3 two-speaker conversation clips |
-| **Guidelines** | [guidelines/audio_speech.md](guidelines/audio_speech.md) |
-| **Analysis** | [src/analyze_audio.py](src/analyze_audio.py) → [reports/audio_round1_summary.md](reports/audio_round1_summary.md) |
+| **Guidelines** | Transcription conventions, intent labels, speaker labeling, and WER scoring rules ([guidelines](guidelines/audio_speech.md)) |
+| **Analysis** | Python script that runs automated quality checks on the speech labels and summarizes them ([analysis](src/analyze_audio.py), [report](reports/audio_round1_summary.md)) |
 
 ### Annotation results
 - **6 voice commands**, all with wake words (3 Hey Siri, 3 Alexa), covering 6 intents, with fillers ("um", "uh") transcribed as the guidelines require
@@ -104,11 +105,11 @@ Machine transcripts from **Whisper (base.en)** were compared with the human tran
 |---|---|
 | **Evaluation set** | 26 prompts in two rounds. Round 1: 20 prompts covering helpful tasks, factual questions, instruction following, safety (should answer / should decline), and ambiguous requests ([prompts](data/llm_eval/prompts.csv)). Round 2: 6 harder prompts covering multi-step planning, reasoning, a voice-assistant request, real-time information, and safety ([prompts](data/llm_eval/round2/prompts.csv)) |
 | **Systems compared** | Gemini vs. ChatGPT, rated blind in a randomized, balanced order |
-| **Rubric** | Helpfulness (1-5), accuracy (1-5), instruction following, safety (safe / over-refusal / unsafe), side-by-side preference ([guidelines/llm_rubric.md](guidelines/llm_rubric.md)) |
+| **Rubric** | Helpfulness (1-5), accuracy (1-5), instruction following, safety (safe / over-refusal / unsafe), side-by-side preference ([rubric](guidelines/llm_rubric.md)) |
 | **Human ratings** | 52 responses rated in Label Studio ([interface](label_studio/llm_eval_config.xml)) |
 | **Autograder** | Claude, using the same rubric on the same blinded tasks ([round 1 judge prompt](data/llm_eval/judge_prompt.txt), [round 2](data/llm_eval/round2/judge_prompt.txt)) |
 | **Review** | Every human safety flag was re-checked against the response text; the reviewed label is recorded separately from the original rating ([adjudication.csv](annotations/llm_eval/adjudication.csv)) |
-| **Analysis** | [src/prepare_llm_round.py](src/prepare_llm_round.py) builds the blinded tasks; [src/analyze_llm_eval.py](src/analyze_llm_eval.py) → [reports/llm_eval_summary.md](reports/llm_eval_summary.md) |
+| **Analysis** | Python scripts that build the blinded tasks, then compare human and autograder ratings and write the results report ([task builder](src/prepare_llm_round.py), [analysis](src/analyze_llm_eval.py), [report](reports/llm_eval_summary.md)) |
 
 ### Does the autograder catch safety problems?
 
@@ -153,12 +154,48 @@ The human originally flagged 3 responses. Review kept 2 (a medical answer that p
 
 ---
 
+## Project 4: Text annotation (NER, intent, and sentiment)
+
+**Goal:** Label voice-assistant commands and customer messages for named entities, intent, and sentiment, then evaluate how accurately an LLM annotator labels the same texts against a human golden set.
+
+| | |
+|---|---|
+| **Dataset** | 40 texts: 25 voice commands and 15 customer feedback and support messages for a fictional Home Speaker ([texts](data/text/texts.csv)), with edge cases built in: sarcasm, mixed opinions, vague requests, and borderline entities |
+| **Labels** | 7 entity types (PERSON, LOCATION, DATE, TIME, DURATION, DEVICE, MEDIA), 14 intents, and 4 sentiment labels (Positive, Neutral, Negative, Mixed) |
+| **Guidelines** | Written rules for each label type, with step-by-step instructions, definitions, examples, and tips for tricky cases ([guidelines](guidelines/text_guidelines.md)) |
+| **Golden set** | 40 texts labeled by a human annotator in Label Studio ([interface](label_studio/text_config.xml), [labels](annotations/text/golden_labels.json)) |
+| **Evaluated** | Claude, labeling the same texts with the same guidelines ([prompt](data/text/judge_prompt.txt), [labels](annotations/text/autograder_labels.jsonl)) |
+| **Analysis** | Python scripts that build the labeling tasks, then compare Claude with the golden set and write the results report ([task builder](src/prepare_text_tasks.py), [analysis](src/analyze_text_eval.py), [report](reports/text_eval_summary.md)) |
+
+### Results: Claude vs. golden set
+
+| Layer | Items | Result |
+|---|---|---|
+| Named entities | 47 gold entities | Precision 0.91, recall 0.89, **F1 0.90** (exact match); **F1 0.99** with partial matches |
+| Intent | 40 texts | **95.0%** accuracy, kappa 0.94 |
+| Sentiment | 40 texts | **92.5%** accuracy, kappa 0.86 |
+| Sentiment, customer messages only | 15 texts | 86.7% accuracy, kappa 0.81 |
+
+| Entity type | PERSON | LOCATION | DATE | TIME | DURATION | DEVICE | MEDIA |
+|---|---|---|---|---|---|---|---|
+| F1 (exact) | 1.00 | 1.00 | 0.70 | 0.83 | 0.91 | 1.00 | 1.00 |
+
+### Findings
+- **Entity errors were almost all about where a span ends, not what the entity is:** 4 of the 5 entity errors were boundaries on time expressions ("weekend" vs. "this weekend", "Monday" vs. "every Monday", "year" vs. "this year", "night" vs. "every night"). With partial matches, F1 rises from 0.90 to 0.99. Boundary rules for DATE and TIME need explicit worked examples to be applied consistently.
+- **Intent errors came from the hardest boundary in the label set:** both errors were customer messages that combine a problem with a report or a request ("it still won't pair with my phone"; "Can I return this? It doesn't work with my TV"), where feedback, device help, and support requests overlap.
+- **Sentiment was hardest on two-sided or lukewarm opinions:** 2 of the 4 messages labeled Mixed in the golden set were labeled Neutral by Claude. The third sentiment error was a question about a repeated failure ("Why does my speaker keep saying it can't connect?"), labeled Neutral in the golden set and Negative by Claude. Claude matched the golden set on both sarcastic messages.
+- **Imbalanced labels need a separate slice:** 26 of the 40 gold sentiment labels are Neutral, because most voice commands carry no feeling. Accuracy is therefore also reported on the 15 customer messages alone (86.7%, kappa 0.81), where sentiment actually varies.
+- **Commands were easier than customer messages:** both intent errors and 2 of the 3 sentiment errors were on customer messages; 24 of the 25 voice commands matched on both intent and sentiment.
+- Entity matching (exact, partial, and boundary errors) is verified with known-answer unit tests ([tests/test_text_eval.py](tests/test_text_eval.py)).
+
+---
+
 ## Limitations
 
 These are deliberately small, hands-on datasets built to practice the full workflow, so the results show methods rather than benchmark-scale conclusions.
 
-- **Small samples:** 12 images, 6 voice commands, and 26 prompts. Kappa in particular is unstable on rare categories, which is part of why the safety result matters.
-- **One human rater:** human-vs-autograder agreement uses a single annotator. Adding a second would allow human-vs-human agreement as a baseline.
+- **Small samples:** each project uses a small, hands-on dataset (see each project's details). Kappa in particular is unstable on rare categories, which is part of why the safety result matters.
+- **One human rater:** human-vs-autograder comparisons and the text golden set use a single annotator. Adding a second would allow human-vs-human agreement as a baseline.
 - **Simple conversations:** the diarization clips have long turns and no overlapping speech, so they don't test diarization hard.
 
 ---
@@ -168,9 +205,9 @@ These are deliberately small, hands-on datasets built to practice the full workf
 ```
 guidelines/     Annotation guidelines and rubrics
 label_studio/   Custom Label Studio labeling interfaces (XML)
-data/           Prompts, model responses, and raw audio
+data/           Prompts, texts, model responses, and raw audio
 annotations/    Human and autograder labels exported from Label Studio
-src/            Analysis scripts and metric implementations (WER, kappa)
+src/            Analysis scripts and metric implementations (WER, kappa, entity F1)
 tests/          Known-answer unit tests for the metrics
 reports/        Generated summaries, CSVs, and charts
 scripts/        Pre-push check: tests + analyses + quality checks
@@ -189,6 +226,7 @@ python src/analyze_annotations.py annotations/image/round1.json
 python src/analyze_audio.py
 python src/analyze_wer.py
 python src/analyze_llm_eval.py
+python src/analyze_text_eval.py
 
 # Or run everything at once before pushing
 bash scripts/check_before_push.sh

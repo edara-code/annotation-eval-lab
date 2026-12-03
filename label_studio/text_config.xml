@@ -1,0 +1,25 @@
+<View>
+  <Header value="Text annotation: entities, intent, sentiment"/>
+  <View style="background:#FFF8E7; border-left:5px solid #F5A623; padding:12px 18px; margin-bottom:12px; border-radius:6px;">
+    <Header value="Instructions" size="5"/>
+    <Header value="Entities" size="6"/>
+    <Text name="i1" value="Click a label, then highlight the complete expression without the words around it (the, my, at, on, in, for): this weekend, every Monday, bedroom speaker, at 6 pm, in the kitchen."/>
+    <Text name="i2" value="Artists and genres are MEDIA (Queen, jazz). A room before a device is part of the DEVICE (bedroom speaker). Dr. Lee's is accepted when 's can't be separated."/>
+    <Text name="i3" value="Do not highlight: numbers that aren't times or durations (30 percent, 70 degrees, three times), features or qualities (app, volume, sound, timer), relationships (my husband, the kids), vague requests. No entities is fine."/>
+    <Header value="Intent" size="6"/>
+    <Text name="i4" value="Pick what the user wants done. Reports a problem without asking = feedback. Asks how or why = device_help. Returns, refunds, warranty = support_request."/>
+    <Header value="Sentiment" size="6"/>
+    <Text name="i5" value="Sarcasm = its real meaning. One lukewarm statement (It's fine I guess) = Neutral. Two opposing judgments (great sound, but the app is slow) = Mixed. A problem report, even as a question, = Negative."/>
+  </View>
+
+  <Labels name="entities" toName="text"><Label value="PERSON" background="#F5A623"/><Label value="LOCATION" background="#4A90E2"/><Label value="DATE" background="#7ED321"/><Label value="TIME" background="#50E3C2"/><Label value="DURATION" background="#B8E986"/><Label value="DEVICE" background="#9013FE"/><Label value="MEDIA" background="#E85D75"/></Labels>
+  <View style="font-size:20px; padding:10px; border:1px solid #ddd; border-radius:6px; margin:8px 0;">
+    <Text name="text" value="$text" granularity="word"/>
+  </View>
+
+  <Header value="Intent" size="5"/>
+  <Choices name="intent" toName="text" choice="single-radio" showInline="true" required="true"><Choice value="set_alarm"/><Choice value="set_timer"/><Choice value="set_reminder"/><Choice value="play_media"/><Choice value="media_control"/><Choice value="weather"/><Choice value="calendar"/><Choice value="call"/><Choice value="send_message"/><Choice value="smart_home"/><Choice value="device_help"/><Choice value="support_request"/><Choice value="feedback"/><Choice value="other"/></Choices>
+
+  <Header value="Sentiment" size="5"/>
+  <Choices name="sentiment" toName="text" choice="single-radio" showInline="true" required="true"><Choice value="Positive"/><Choice value="Neutral"/><Choice value="Negative"/><Choice value="Mixed"/></Choices>
+</View>

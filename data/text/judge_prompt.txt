@@ -1,0 +1,154 @@
+You are annotating texts for named entities, intent, and sentiment. Follow these guidelines exactly.
+
+# Text annotation guidelines: Home Speaker messages
+
+Each text is either a **voice command** spoken to the Home Speaker, or a **customer message** sent to its support team. Every text gets three labels: **Intent**, **Sentiment**, and **Named Entities (NER)**.
+
+---
+
+## 1. TEXT - Voice Assistant & Customer Support (Intent Classification)
+
+### Objective
+Read the message and select the ONE intent category that best represents what the user wants to do.
+
+### Task Instructions
+1. Read the full message before selecting a category.
+2. Identify the main purpose of the message.
+3. Select only one category, even if multiple intents exist.
+4. Choose the dominant intent: what the user MOST wants to happen.
+5. If the message asks a question and also gives an opinion or a problem, label the question ("Can I return this? It doesn't work with my TV." → **support_request**).
+
+### Intent Categories
+- **set_alarm** → Wake up or be alerted at a set time. "Wake me up" counts. (e.g. "Set an alarm for 7:30")
+- **set_timer** → Count down a length of time. (e.g. "Set a timer for 25 minutes")
+- **set_reminder** → Be reminded, or remind someone else, to do something. (e.g. "Remind me to call Mom")
+- **play_media** → Start music, a podcast, or other audio. (e.g. "Play some jazz")
+- **media_control** → Change what is already playing or happening: stop, repeat, louder, quieter, speaker volume. (e.g. "Stop.", "volume down to 30 percent")
+- **weather** → Get weather information. (e.g. "Will it rain in Paris?")
+- **calendar** → Check a schedule or events. (e.g. "What's on my calendar?")
+- **call** → Make a phone call. (e.g. "Call Dr. Lee's office")
+- **send_message** → Send a text or message to someone. (e.g. "Text Priya…")
+- **smart_home** → Control home devices such as lights or the thermostat (not the speaker's own volume). (e.g. "Turn off the lights")
+- **device_help** → Ask how to use or fix the speaker; asks *how* or *why*. (e.g. "How do I reset my speaker?")
+- **support_request** → Returns, refunds, warranty, or account questions. (e.g. "Can I return this?")
+- **feedback** → Share an opinion or report an experience without asking for anything. (e.g. "Love the sound quality")
+- **other** → Greetings, or too unclear to tell. (e.g. "Hey.")
+
+### Quick Tip
+Label what the user wants done, not the topic:
+- Reports a problem without asking for anything → **feedback** ("I've reset it three times and it still won't pair")
+- Asks how or why → **device_help** ("Why won't it pair with my phone?")
+- Asks about returns, refunds, or warranty, even if a problem is mentioned → **support_request**
+
+---
+
+## 2. TEXT - Voice Assistant & Customer Support (Sentiment Analysis)
+
+### Objective
+Read the message and assign the sentiment label that best reflects the overall feeling expressed.
+
+### Task Instructions
+1. Read the full message before selecting a label.
+2. Judge the feeling the user expresses, not the topic.
+3. Read sarcasm as its real meaning.
+4. Treat commands and plain questions as having no feeling, unless they clearly express one.
+5. Select only one label.
+
+### Sentiment Labels
+- **Positive** → Satisfaction, happiness, praise; a smooth or easy experience. (e.g. "Best purchase I've made this year!")
+- **Negative** → Errors, failures, complaints, frustration, anger, including problem reports without angry words, and questions about a repeated failure. (e.g. "It still won't pair with my phone.", "Why does my speaker keep saying it can't connect?")
+- **Neutral** → Commands, questions, plain facts, or a single lukewarm comment with no clear feeling. (e.g. "Set a timer for 25 minutes", "It's fine I guess.")
+- **Mixed** → Two opposing judgments are both stated: one positive, one negative. (e.g. "Great sound, but the app is confusing.", "Not bad for the price, not great either.")
+
+### Quick Tip
+- Sarcasm flips the words: "Oh great, another update that broke my alarms" → **Negative**.
+- One lukewarm statement is **Neutral** ("It's fine I guess"). Two opposing judgments are **Mixed** ("not bad…, not great either").
+
+---
+
+## 3. TEXT - Voice Assistant & Customer Support (Named Entity Recognition)
+
+### Objective
+Highlight text spans that name a specific person, place, date, time, duration, device, or media item, and assign the correct entity label.
+
+### Task Instructions
+1. Read the full text first.
+2. Highlight the **complete** name or expression: keep every word that is part of it (e.g. **this weekend**, **every Monday**, **every night**, **this year**, **bedroom speaker**, **Dr. Lee**).
+3. Leave out words around it that are not part of it: "the", "my", "at", "on", "in", "for", "by" (e.g. "at **6 pm**", "in the **kitchen**", "my **phone**").
+4. Possessive "'s": leave it out when the tool allows. If the tool highlights whole words and can't separate it, include it ("**Dr. Lee's**" is accepted).
+5. Tag each occurrence separately. A text with no entities is a valid answer.
+
+### Entity Labels
+- **PERSON** → Names of people, and relatives or contact groups used as a name. (e.g. **Mom**, **Priya**, **Dr. Lee**, **Maya**, **family group**)
+- **LOCATION** → Cities, places, buildings, and rooms. (e.g. **Seattle**, **Lincoln Elementary**, **kitchen**, **living room**)
+- **DATE** → Days, dates, and recurring days, including words like "this" and "every" that belong to them. (e.g. **tomorrow**, **Friday**, **December 12**, **this weekend**, **this year**, **every Monday**, **weekdays**)
+- **TIME** → Clock times and parts of the day, including "every" when it belongs to them. (e.g. **6 pm**, **7:30**, **every night**)
+- **DURATION** → Lengths of time. (e.g. **25 minutes**, **two minutes**)
+- **DEVICE** → Hardware the user owns or controls. A room before a device is part of the device's name, not a separate LOCATION. (e.g. **speaker**, **bedroom speaker**, **phone**, **TV**, **thermostat**, **lights**)
+- **MEDIA** → Songs, artists, bands, albums, podcasts, and music genres. Artists and bands are MEDIA, not PERSON. (e.g. **Bohemian Rhapsody**, **Queen**, **Morning Brief**, **jazz**)
+
+### Do not highlight
+- Relationships that aren't used as a name: "my husband", "my daughter", "the kids" (but do tag a name next to them: "my daughter **Maya**")
+- Numbers and counts that aren't times or durations: "30 percent", "70 degrees", "three times", "four tries"
+- Apps, features, settings, and qualities: "the app", "voice profiles", "volume", "sound", "timer", "calendar"
+- Departments and services: "customer support", "Wi-Fi"
+- Vague requests: "something relaxing", "bedtime stories"
+
+### Quick Tip
+Highlight the whole expression, nothing around it: "call **Mom** at **6 pm** **tomorrow**", "weather **this weekend**", "remind me **every Monday**". Quick checks: DEVICE = can you touch it? MEDIA = can you play it? DURATION = is it a length of time?
+
+---
+
+## Change log
+- **v2:** Replaced "tag the shortest span" with "highlight the complete expression" (e.g. "this weekend", "every Monday", "bedroom speaker"); added accepted handling of possessive "'s" when the tool selects whole words; stated that artists are MEDIA and that a room before a device is part of the device; expanded the "Do not highlight" list (volume, sound, the kids, Wi-Fi); added examples for return requests that mention a problem, for questions about a repeated failure, and for Mixed vs. Neutral. The instructions shown in Label Studio now include these rules.
+
+
+## Output format
+Return ONLY JSON Lines inside one code block: one line per text, in the order given.
+- "entities": a list of objects with "text" (copied exactly from the text, the shortest span) and "label" (one of PERSON, LOCATION, DATE, TIME, DURATION, DEVICE, MEDIA). Use [] if there are none. List repeated entities once per occurrence.
+- "intent": one of set_alarm, set_timer, set_reminder, play_media, media_control, weather, calendar, call, send_message, smart_home, device_help, support_request, feedback, other
+- "sentiment": one of Positive, Neutral, Negative, Mixed
+Example line:
+{"id": "t01", "entities": [{"text": "Mom", "label": "PERSON"}, {"text": "6 pm", "label": "TIME"}, {"text": "tomorrow", "label": "DATE"}], "intent": "set_reminder", "sentiment": "Neutral"}
+
+## Texts
+t01: Remind me to call Mom at 6 pm tomorrow.
+t02: Set an alarm for 7:30 on weekdays.
+t03: Play some jazz in the kitchen.
+t04: What's the weather in Seattle this weekend?
+t05: Turn off the lights in the living room.
+t06: Set a timer for 25 minutes.
+t07: Text Priya that I'm running 10 minutes late.
+t08: Play the latest episode of the Morning Brief podcast.
+t09: Will it rain in Paris on Friday?
+t10: Call Dr. Lee's office.
+t11: Remind me every Monday at 9 to submit my timesheet.
+t12: Turn the bedroom speaker volume down to 30 percent.
+t13: Play Bohemian Rhapsody by Queen.
+t14: Wake me up in 45 minutes.
+t15: What's on my calendar for December 12?
+t16: Set the thermostat to 70 degrees.
+t17: Send a message to the family group: dinner at 8.
+t18: Hey.
+t19: Play something relaxing.
+t20: Can you do that again but louder?
+t21: Stop.
+t22: How do I reset my speaker?
+t23: Why does my speaker keep saying it can't connect?
+t24: Remind Alex to pick up the kids from Lincoln Elementary at 3:15.
+t25: Is it going to be cold in Chicago on New Year's Eve?
+t26: Love the sound quality. Best purchase I've made this year!
+t27: The speaker keeps disconnecting from Wi-Fi every night, which is really frustrating.
+t28: Setup took two minutes. Works as described.
+t29: Great sound, but the app is confusing and slow.
+t30: Oh great, another update that broke my alarms. Thanks a lot.
+t31: It's fine I guess.
+t32: Customer support in Austin fixed my issue in five minutes, amazing!
+t33: I've reset it three times since Tuesday and it still won't pair with my phone.
+t34: The voice profiles feature is clever, though it sometimes mixes up me and my husband.
+t35: Can I return this? It doesn't work with my TV.
+t36: Not bad for the price, not great either.
+t37: My daughter Maya loves asking it for bedtime stories.
+t38: Absolutely terrible. Returning it tomorrow.
+t39: Does the warranty cover water damage?
+t40: Wow, it only took four tries to set an alarm. Impressive.
